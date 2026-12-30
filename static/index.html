@@ -1,0 +1,48 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a0b1e"><title>Perplexity Signal</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><div class="wrap">
+<header><h1>Perplexity Signal</h1><div class="hr"><button class="ic" id="snd" title="Son">🔔</button><div class="pill" id="st"><span class="dot"></span><span id="stt">…</span></div></div></header>
+<div class="banner hide" id="ban"></div>
+
+<section id="v-radar">
+ <div class="glass"><div class="row"><div><b>📡 Mode Radar</b><div class="mut">Scan auto des marchés OTC · 1 minute</div></div>
+ <label class="sw"><input type="checkbox" id="rt" checked><span></span></label></div>
+ <div class="mut" id="rmsg" style="margin-top:12px"></div><div class="bar"><i id="rbar"></i></div>
+ <div class="mut" style="margin-top:12px">Catégories scannées</div><div class="chips" id="rcats"></div></div>
+ <div id="rsig"></div>
+ <div class="qs" id="qs"></div>
+ <details class="glass" id="dg"><summary>🔍 Dernier scan (diagnostic)</summary><div id="diag" class="mut" style="margin-top:10px"></div></details>
+</section>
+
+<section id="v-manual" class="hide">
+ <div class="glass"><b>🎯 Mode Manuel</b>
+ <div class="chips" id="mcats" style="margin-bottom:0"></div>
+ <input type="text" id="mq" placeholder="Rechercher un marché (ex : EUR, BTC, GOLD)">
+ <select id="mk"></select>
+ <div class="chips" id="tfs"></div>
+ <button class="btn" id="go">Analyser la prochaine bougie</button><div class="err" id="merr"></div></div>
+ <div id="msig"></div>
+</section>
+
+<section id="v-hist" class="hide">
+ <div class="glass" id="stats"></div>
+ <div class="chips" id="hf"></div>
+ <div class="glass" id="list"></div>
+ <div class="row"><button class="chip" id="out">Se déconnecter</button><button class="chip" id="clr">🗑 Effacer l'historique</button></div>
+</section>
+
+<section id="v-set" class="hide">
+ <div class="glass"><b>⚡ Sensibilité du radar</b>
+ <div class="chips" id="sens"></div><div class="mut" id="sensd"></div></div>
+ <div class="glass"><b>🔁 Martingale</b>
+ <div class="mut" style="margin-top:6px">Affichage seulement : aucun trade n'est jamais passé automatiquement. Une martingale multiplie la mise après chaque perte et peut faire perdre beaucoup plus vite.</div>
+ <div class="chips" id="mgc"></div>
+ <div class="mut">Mise de base (dans la devise de ton compte)</div>
+ <input type="number" id="stk" step="0.01" min="0.1" value="1"></div>
+ <div class="glass"><b>🔔 Alertes</b>
+ <div class="chips"><button class="chip" id="tsnd"></button><button class="chip" id="tvib"></button></div></div>
+ <button class="btn" id="sv">Enregistrer</button><div class="mut" id="sm" style="margin-top:8px"></div>
+ <div class="glass mut" style="margin-top:14px">Mise conseillée au niveau MG = (pertes cumulées de la série + mise de base) ÷ payout. Si le niveau gagne, la série se termine avec exactement le gain d'une mise de base.</div>
+</section>
+</div>
+<nav><button data-v="radar" class="on">📡 Radar</button><button data-v="manual">🎯 Manuel</button><button data-v="hist">📊 Historique</button><button data-v="set">⚙ Réglages</button></nav>
+<script src="/static/app.js"></script></body></html>
