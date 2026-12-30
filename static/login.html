@@ -1,0 +1,8 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a0b1e"><title>Perplexity Signal</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><div class="login"><form class="glass" id="f"><h1 style="font-size:26px">Perplexity Signal</h1><p class="mut">Accès protégé</p>
+<input type="password" id="p" placeholder="Mot de passe" autocomplete="current-password" autofocus>
+<button class="btn" style="margin-top:14px">Entrer</button><div class="err" id="e"></div></form></div>
+<script>
+document.getElementById("f").onsubmit=async e=>{e.preventDefault();const r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:document.getElementById("p").value})});
+if(r.ok)location.reload();else{const j=await r.json().catch(()=>({}));document.getElementById("e").textContent=j.detail||"Erreur"}};
+</script></body></html>
